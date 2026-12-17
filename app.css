@@ -1,0 +1,43 @@
+:root{--ink:#0E1216;--dim:#4F5961;--line:#DDE3E6;--bg:#F4F6F5;--card:#fff;--pine:#1F6B4F;--lv:#475569}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--pine);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 10px}
+h1{font-size:17px;margin:0}
+header button{width:auto;margin:0;background:none;border-color:rgba(255,255,255,.6);color:#fff}
+main{max-width:560px;margin:0 auto;padding:16px}
+h2{font-size:15px;margin:22px 0 6px;color:var(--dim)}
+#setup h2{font-size:20px;color:var(--ink);margin-top:8px}
+p{margin:6px 0}
+label{display:block;font-weight:700;margin-top:14px}
+input{width:100%;min-height:48px;padding:10px 12px;border:1px solid #8A969D;border-radius:8px;font:inherit;-webkit-text-security:disc}
+button{display:block;width:100%;min-height:48px;margin-top:10px;padding:8px 16px;border:1px solid #8A969D;border-radius:8px;background:#fff;color:var(--ink);font:inherit;font-weight:700}
+button.main{background:var(--pine);border-color:var(--pine);color:#fff}
+button.danger{color:#B3101E;border-color:#B3101E}
+button:disabled{opacity:.6}
+:focus-visible{outline:3px solid #1257D6;outline-offset:2px}
+#note:empty{display:none}
+#note,#suMsg,#behind{background:#FBEBC2;color:#4A3200;border-radius:8px;padding:10px 12px;font-weight:700}
+#card{background:var(--lv);color:#fff;border-radius:14px;padding:18px 18px 14px}
+#card[data-lv="0"]{--lv:#07713F}#card[data-lv="1"]{--lv:#1257D6}#card[data-lv="2"]{--lv:#8F5A00}#card[data-lv="3"]{--lv:#C23F06}#card[data-lv="4"]{--lv:#C50D1E}
+#lvRow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+#lv{font-size:44px;line-height:1.15;letter-spacing:-.02em}
+#miss{background:#fff;color:#0E1216;border-radius:6px;padding:2px 8px;font-weight:700}
+#age{margin:6px 0 0}
+ul{list-style:none;margin:0;padding:0}
+ul,dl{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:0}
+li{padding:10px 14px}li+li{border-top:1px solid var(--line)}
+li b{display:block}li span{color:var(--dim);font-size:14px}
+dl{display:grid;grid-template-columns:repeat(4,1fr);padding:10px 4px;text-align:center}
+#wx{grid-template-columns:repeat(2,1fr)}
+#tm{grid-template-columns:1fr;text-align:left;padding:6px 14px;border:0}
+dt{color:var(--dim);font-size:14px}dd{margin:0;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+#wx div{padding:6px 0}#wx dd{font-size:19px}
+#tm div{display:flex;justify-content:space-between;gap:12px}#tm dd{font-size:15px}
+dd.no{font-size:15px;color:var(--dim)}
+#times{margin-top:16px}summary{min-height:44px;padding:10px 0;font-weight:700}
+/* 오래된 자료 — 등급 색을 걷고 모두 흐리게(글은 읽을 수 있게) */
+#view.old #card{--lv:#5F6B73}
+#view.old ul,#view.old dl{background:#E9EDEE;color:#59646B}
+#view.old #tm{background:none}
+footer{max-width:560px;margin:0 auto;padding:8px 16px calc(24px + env(safe-area-inset-bottom));color:var(--dim);font-size:13px}

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- 바깥은 구글 Apps Script 요약 JSON 하나만 — 외부 글꼴 · 스크립트 · 분석 도구 없음 -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1F6B4F">
+<meta name="apple-mobile-web-app-title" content="주왕산 세이프">
+<title>주왕산 AI 세이프 브릿지</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+  <h1>주왕산 AI 세이프 브릿지</h1>
+  <button id="set" type="button" hidden>설정</button>
+</header>
+<main>
+  <noscript>이 앱은 자바스크립트를 켜야 열립니다.</noscript>
+
+  <section id="setup" hidden>
+    <h2 id="suH">직원용 링크를 붙여 넣으십시오</h2>
+    <p id="suMsg" role="alert" hidden></p>
+    <p>재난안전과에서 받은 직원용 링크를 한 번만 넣으면 됩니다. 링크는 이 휴대폰에만 저장됩니다.</p>
+    <label for="link">직원용 링크</label>
+    <input id="link" type="text" inputmode="url" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="링크를 길게 눌러 붙여넣기">
+    <button id="save" type="button" class="main">저장</button>
+    <button id="cancel" type="button" hidden>취소</button>
+    <button id="wipe" type="button" class="danger" hidden>이 휴대폰에서 링크 지우기</button>
+  </section>
+
+  <section id="view" hidden>
+    <p id="note" role="status"></p>
+    <div id="card" data-lv="x">
+      <div id="lvRow"><strong id="lv">불러오는 중</strong><span id="miss" hidden></span></div>
+      <p id="age"></p>
+    </div>
+    <p id="behind" role="alert" hidden>특보가 바뀌었습니다 — 상세 상황판에서 확인하십시오</p>
+    <h2>기상특보</h2>
+    <ul id="alerts"></ul>
+    <h2>탐방로</h2>
+    <dl id="trails"></dl>
+    <h2 id="wxH">기상</h2>
+    <dl id="wx"></dl>
+    <button id="open" type="button" class="main">상세 상황판</button>
+    <button id="reload" type="button">새로고침</button>
+    <details id="times"><summary>자료 시각</summary><dl id="tm"></dl></details>
+  </section>
+
+  <section id="install" hidden>
+    <h2>홈 화면에 추가</h2>
+    <button id="instBtn" type="button" hidden>설치</button>
+    <p id="instAnd"><b>안드로이드</b> 크롬 오른쪽 위 메뉴(⋮)에서 「홈 화면에 추가」를 누르십시오.</p>
+    <p id="instIos"><b>아이폰</b> 사파리에서 공유 단추를 누르고 「홈 화면에 추가」를 고르십시오. 추가한 앱을 처음 열면 직원용 링크를 한 번 더 넣어야 합니다.</p>
+  </section>
+</main>
+<footer>현황 확인용입니다. 판단과 보고는 상세 상황판으로 하십시오. <span id="ver"></span></footer>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "주왕산 AI 세이프 브릿지",
+  "short_name": "주왕산 세이프",
+  "description": "주왕산국립공원 특보 · 위험등급 · 탐방로 통제 요약",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F4F6F5",
+  "theme_color": "#1F6B4F",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
